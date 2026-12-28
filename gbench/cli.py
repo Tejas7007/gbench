@@ -304,8 +304,9 @@ def _reconciles(correct, denominators, accuracy) -> bool:
     `denominators`. A Correct count printed next to a headline that is not correct/total (a mean
     score such as ANLS or a sequence-match ratio, a corpus metric, an F1) would read as its
     numerator; those cells print '-' instead."""
+    # A suite can report correct_answers=0 even when no questions qualified for scoring.
     if not isinstance(accuracy, numbers.Real) or isinstance(accuracy, bool):
-        return True
+        return False
     if not isinstance(correct, numbers.Real) or isinstance(correct, bool):
         return False
     dens = [d for d in denominators
@@ -4865,7 +4866,7 @@ def print_results_summary(results: list[dict], config: BenchmarkConfig):
                     total_q = r.get('total_questions', 0) or 0
                     # '-' when the headline is not correct/total: left out of the subtotal
                     correct = _correct_cell(r, total_q)
-                    acc = r.get('accuracy', 0.0)
+                    acc = r.get('accuracy')
                     if correct != "-":
                         p_tot += _subtotal_denominator(r, total_q, correct)
                         p_corr += correct
@@ -5006,7 +5007,7 @@ def print_results_summary(results: list[dict], config: BenchmarkConfig):
                     total_q = r.get('total_questions', 0) or 0
                     # '-' when the headline is not correct/total: left out of the subtotal
                     correct = _correct_cell(r, total_q)
-                    acc = r.get('accuracy', 0.0)
+                    acc = r.get('accuracy')
                     if correct != "-":
                         cp_tot += _subtotal_denominator(r, total_q, correct)
                         cp_corr += correct
@@ -5058,7 +5059,7 @@ def print_results_summary(results: list[dict], config: BenchmarkConfig):
                     total_q = r.get('total_questions', 0) or 0
                     # '-' when the headline is not correct/total: left out of the subtotal
                     correct = _correct_cell(r, total_q)
-                    acc = r.get('accuracy', 0.0)
+                    acc = r.get('accuracy')
                     if correct != "-":
                         uncat_tot += _subtotal_denominator(r, total_q, correct)
                         uncat_corr += correct
