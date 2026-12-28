@@ -17,13 +17,26 @@
 
 import json
 from pathlib import Path
+import sys
+from unittest.mock import patch
+
 import pytest
 from gbench.runners.eval_suites.loader import discover_and_register_plugins, CUSTOM_PILLARS
 from gbench.runners.eval_suites.custom_jsonl import _load_custom_jsonl_samples, _eval_custom_jsonl
 from gbench.runners.eval_suites import SUITES
 
 
-def test_plugin_discovery_and_registration():
+@pytest.fixture
+def isolated_plugins(monkeypatch):
+    # Discovery mutates both registries and prepends plugin directories to sys.path.
+    # Later tests import every registered suite as a built-in module.
+    monkeypatch.delenv("GBENCH_EVAL_PLUGINS_PATH", raising=False)
+    monkeypatch.setattr(sys, "path", sys.path.copy())
+    with patch.dict(SUITES), patch.dict(CUSTOM_PILLARS):
+        yield
+
+
+def test_plugin_discovery_and_registration(isolated_plugins):
     examples_dir = Path(__file__).parent.parent / "examples" / "custom_evals"
     assert examples_dir.exists()
 
@@ -65,7 +78,7 @@ def test_custom_jsonl_eval_matching():
     assert _eval_custom_jsonl("Option C", "B") is False
 
 
-def test_plugin_dynamic_sample_loading(tmp_path):
+def test_plugin_dynamic_sample_loading(tmp_path, isolated_plugins):
     plugin_file = tmp_path / "dynamic_sample_plugin.py"
     plugin_code = """
 from typing import List, Tuple, Dict, Any
@@ -84,7 +97,7 @@ def run_dynamic_sample_plugin(model_name, base_url, **kwargs):
     assert CUSTOM_PILLARS.get("dynamic_sample_plugin") == "Dynamic Domain"
 
 
-def test_recursive_subdirectory_discovery(tmp_path):
+def test_recursive_subdirectory_discovery(tmp_path, isolated_plugins):
     sub = tmp_path / "domain" / "specialized"
     sub.mkdir(parents=True)
     plugin_code = """
