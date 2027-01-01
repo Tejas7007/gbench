@@ -73,6 +73,8 @@ episodes early and has a hang rule and a deadline, so its results are never scor
   `--reasoning-parser`), while still checking Docker, local harness images, checkouts, and sandboxes.
   `--smoke` and `--parallel-suites` require `--remote-endpoint <URL>/v1` and `--tokenizer <id>`
   (each suite's process would otherwise start its own vLLM server on the same GPUs).
+  The exception is a pool with `--rescore-only`. Its workers read saved replies and the pool
+  never checks server metrics.
 - `--max-output-tokens` (optional; defaults to `16384` for no-think mode and `32768` for `--thinking` mode, or pass an explicit value such as `65536`).
 - Docker, the local images, checkouts, datasets and keys each suite's own page in
   [docs/evals/](evals/) lists: `--preflight` tells you which are missing. The Gemini key
