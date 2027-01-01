@@ -494,8 +494,6 @@ VERDICT_PRESERVING: Dict[str, Dict[str, str]] = {
         "reason": 'packaging path move only: _json_repair_vendor moved verbatim to gbench/third_party/_json_repair_vendor; no request or score changes'},
     'bfcl_v4_agentic': {"code_fp": '971ad5c13f75e7cc',
         "reason": 'packaging path move only: moved to gbench/third_party/eval_suites with LICENSE; no request or score changes'},
-    'api_bank': {"code_fp": 'd5b1dc2d659f6db6',
-        "reason": 'preflight dependency check only: verify rouge and rank_bm25 are importable in check_backend_prerequisites before generation; no prompt, API execution, or score changes'},
     'causalbench': {"code_fp": 'da86ff9f14bdfd65',
         "reason": ("the last step of the run is now a function, _finish, which "
                    "gbench --merge repeats over the shards' replies "
@@ -1401,7 +1399,7 @@ CODE_FP: Dict[str, str] = {
     "aime": "833ff412563ea0af",
     "air_bench_2024": "7ce4893e370f58b2",
     "amc_aime": "6763dc4e600cbf8d",
-    "api_bank": "d5b1dc2d659f6db6",
+    "api_bank": "f18398e0b01492d2",
     "arc_agi": "fd10661b71fd5aed",
     "arc_agi_2": "7887ebce35bb09a2",
     "arc_challenge": "4b07460ae3413dbd",
@@ -1574,7 +1572,7 @@ FP_ANCHORS: Dict[str, str] = {
     "aime": "de1425ab70625533",
     "air_bench_2024": "37a7293b29c94d7c",
     "amc_aime": "6c69c599e5ccd2f7",
-    "api_bank": "5017e44c4cb0f7bc",
+    "api_bank": "d546210c9e460eb5",
     "arc_agi": "d3f23433cbe5be40",
     "arc_agi_2": "f2b704e387e3e252",
     "arc_challenge": "a892b52be74c307c",
